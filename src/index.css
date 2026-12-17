@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-academy-red: #E32619;
+  --color-academy-red-hover: #C61F14;
+  --color-academy-charcoal: #22292F;
+  --color-academy-slate: #3B464E;
+  --color-academy-muted: #5C6770;
+  --color-academy-line: #E5E9ED;
+  --color-academy-surface: #F7F8FA;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FFFFFF;
+    color: #22292F;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FFFFFF;
+    color: #22292F;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: rgba(227, 38, 25, 0.08);
+  }
+}
+
+/* Opening & editorial animations (compositor-only: transform & opacity) */
+@keyframes logoFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes headingFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes visualSettleIn {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes aircraftFlyAcross {
+  0% {
+    transform: translate3d(-12vw, 22px, 0) rotate(-3deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.28;
+  }
+  88% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate3d(112vw, -28px, 0) rotate(-3deg);
+    opacity: 0;
+  }
+}
+
+@keyframes subtleBlueprintDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes buttonConfirmPulse {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(0.975);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes visitedBadgeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-logo-in {
+  animation: logoFadeIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-heading-up {
+  animation: headingFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+.animate-subcopy-up {
+  animation: headingFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+
+.animate-visual-in {
+  animation: visualSettleIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+}
+
+.animate-step-one {
+  animation: headingFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both;
+}
+
+.animate-step-two {
+  animation: headingFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.44s both;
+}
+
+.animate-aircraft-pass {
+  animation: aircraftFlyAcross 26s linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-blueprint-drift {
+  animation: subtleBlueprintDrift 12s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-btn-confirm {
+  animation: buttonConfirmPulse 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-visited-in {
+  animation: visitedBadgeIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-logo-in,
+  .animate-heading-up,
+  .animate-subcopy-up,
+  .animate-visual-in,
+  .animate-step-one,
+  .animate-step-two,
+  .animate-aircraft-pass,
+  .animate-blueprint-drift,
+  .animate-btn-confirm,
+  .animate-visited-in {
+    animation: none !important;
+    transition: none !important;
+  }
+}
